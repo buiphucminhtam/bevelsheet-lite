@@ -14,7 +14,7 @@ Or clone this repository and double-click `index.html` to run offline via `file:
 
 ## What SpriteForge Lite Does (Free)
 - Generates 2D tangent-space normal maps using a 2-pass Chamfer distance bevel + Rec.709 luminance blend + 3x3 Sobel gradients.
-- Supports **OpenGL (+Y Up)** for Godot / Three.js / WebGL and **DirectX (-Y Up)** for Unity / Unreal.
+- Supports **OpenGL (+Y Up)** for Godot / Unity / Three.js / WebGL and **DirectX (-Y)** for Unreal.
 - Real-time interactive 2D point-light preview (click and drag on the canvas).
 - Pixel-exact PNG export with no watermarks and MIT open-source license.
 - Built-in unit tests (`node --test tests/lite.test.mjs`, verified 3/3 pass).

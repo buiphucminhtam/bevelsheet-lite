@@ -1,4 +1,4 @@
-SpriteForge Lite v1.0.0 - Third-Party Dependency Audit
+SpriteForge Lite v1.0.1 - Third-Party Dependency Audit
 
 Third-party runtime dependencies: NONE (0 packages)
 Third-party dev/test dependencies: NONE (0 packages)
