@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpriteForge Lite (Free) - Browser 2D Sprite Normal Map Baker</title>
+  <meta name="description" content="Free browser tool that turns a transparent PNG sprite into a 2D normal map, with a draggable light preview. No upload, no watermark, MIT licensed.">
+  <link rel="canonical" href="https://buiphucminhtam.github.io/spriteforge-lite/">
+  <meta property="og:title" content="SpriteForge Lite: free 2D sprite normal map generator">
+  <meta property="og:description" content="Drop a PNG sprite, move the light, download the normal map. Runs in your browser with no upload.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://buiphucminhtam.github.io/spriteforge-lite/">
+  <meta property="og:image" content="https://buiphucminhtam.github.io/spriteforge-lite/cover-lite-630x500.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>SpriteForge Lite</h1>
+      <span class="tag">Free Browser Edition</span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn btn-primary btn-sm" id="btn-full-top">Get Full SpriteForge Kit</button>
+    </div>
+  </header>
+
+  <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+  <main class="layout">
+    <aside class="rail" aria-label="Single-sprite normal map controls">
+      <section class="panel">
+        <h2>1. Load One 2D Sprite</h2>
+        <label class="dropzone" for="file-input" id="dropzone">
+          <span class="drop-title">Drop a PNG sprite or click to choose</span>
+          <span class="drop-sub">Runs 100% locally in your browser. Zero uploads.</span>
+          <input type="file" id="file-input" accept="image/png,image/webp,image/gif,image/bmp" hidden>
+        </label>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" id="btn-demo">Load Demo Knight</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear">Clear</button>
+        </div>
+        <p class="meta" id="source-meta">No sprite loaded.</p>
+      </section>
+
+      <section class="panel">
+        <h2>2. Normal Map Settings</h2>
+        <div class="field">
+          <label for="convention">Normal Y Convention</label>
+          <select id="convention">
+            <option value="opengl" selected>OpenGL (+Y Up: Godot, WebGL)</option>
+            <option value="directx">DirectX (-Y Up: Unity, Unreal)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="height-mode">Height Source</label>
+          <select id="height-mode">
+            <option value="combined" selected>Combined (Bevel + Luminance)</option>
+            <option value="alpha">Alpha Distance Bevel Only</option>
+            <option value="luminance">Pixel Luminance Only</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="strength">Strength <output id="strength-val">4.5</output></label>
+          <input type="range" id="strength" min="0.5" max="12" step="0.5" value="4.5">
+        </div>
+        <div class="field">
+          <label for="bevel">Bevel Radius (px) <output id="bevel-val">5</output></label>
+          <input type="range" id="bevel" min="1" max="16" step="1" value="5">
+        </div>
+        <div class="field">
+          <label for="smooth">Smooth Passes <output id="smooth-val">1</output></label>
+          <input type="range" id="smooth" min="0" max="4" step="1" value="1">
+        </div>
+        <button type="button" class="btn btn-primary btn-block" id="btn-download">Download Normal Map PNG (Free)</button>
+      </section>
+    </aside>
+
+    <section class="stage">
+      <div id="empty-state" class="empty-state" hidden>
+        <h2>Drop a single PNG sprite to bake a normal map</h2>
+        <p>SpriteForge Lite generates full-resolution 2D normal maps locally with no watermarks.</p>
+        <button type="button" class="btn btn-primary" id="btn-empty-demo">Load Demo Knight</button>
+      </div>
+
+      <div id="stage-ready" class="stage-grid">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Interactive 2D Point-Light Preview</h2>
+              <p class="sub">Click or drag on the sprite to move the light.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-light">Reset Light</button>
+          </div>
+          <div class="well">
+            <canvas id="canvas-lit" width="224" height="224" aria-label="Lit sprite preview"></canvas>
+          </div>
+          <div class="foot">
+            <span class="mono" id="light-readout">Light: x=0.30, y=0.24</span>
+            <span class="mono" id="conv-readout">OpenGL (+Y Up)</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h2>Baked Normal Map Output</h2>
+              <p class="sub">Pixel-exact PNG, free for commercial games.</p>
+            </div>
+            <span class="mono" id="dim-readout">32x32</span>
+          </div>
+          <div class="well">
+            <canvas id="canvas-normal" width="224" height="224" aria-label="Baked normal map"></canvas>
+          </div>
+          <div class="foot">
+            <span class="mono">Single-sprite Lite mode</span>
+            <span class="mono">No watermark</span>
+          </div>
+        </article>
+      </div>
+
+      <aside class="upgrade-card" aria-label="Full SpriteForge Kit features">
+        <div class="upgrade-copy">
+          <h2>Need full sprite-sheet workflows and aligned texture atlases?</h2>
+          <p>SpriteForge Lite handles single sprites for free. Upgrade to the offline <strong>SpriteForge Kit</strong> when you need:</p>
+          <ul>
+            <li>Per-frame isolated normal, height, and specular baking across multi-frame sprite sheets</li>
+            <li>Synchronized Diffuse + Normal + Specular atlas packing with matching UVs and border extrusion</li>
+            <li>Godot 4 <code>.tres</code>, Phaser / Pixi JSON, Unity JSON, and CSS sprite exports (tested live in Phaser 3.90 and 4.2.1; Godot and Unity import not yet tested)</li>
+            <li>Sprite sheet slicer, empty-frame and edge-bleed auditor, plus zero-dependency Node.js batch CLI</li>
+          </ul>
+        </div>
+        <div class="upgrade-actions">
+          <button type="button" class="btn btn-primary" id="btn-full-payhip">Get Full Kit on Payhip</button>
+          <button type="button" class="btn btn-secondary" id="btn-full-itch">View Full Kit on itch.io</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="upgrade-dialog" class="modal">
+    <div class="modal-head">
+      <h2>SpriteForge Kit (Full Offline Edition)</h2>
+      <button type="button" class="btn btn-ghost btn-sm" id="btn-close-dialog" aria-label="Close dialog">Close</button>
+    </div>
+    <p>This copy has no store link configured.</p>
+    <p class="sub">Full Kit includes: multi-frame per-cell normal/height/specular baking, synchronized PBR atlas packing, Godot 4 .tres / Phaser / Unity / CSS exports, sheet slicer, and zero-dependency Node.js CLI.</p>
+  </dialog>
+
+  <script src="./config.js"></script>
+  <script src="./lib/lite-core.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

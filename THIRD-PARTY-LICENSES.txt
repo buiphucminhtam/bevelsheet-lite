@@ -1,0 +1,7 @@
+SpriteForge Lite v1.0.0 - Third-Party Dependency Audit
+
+Third-party runtime dependencies: NONE (0 packages)
+Third-party dev/test dependencies: NONE (0 packages)
+External fonts, icons, or artwork: NONE
+
+Uses standard browser HTML5 Canvas 2D APIs and Node.js built-in test runner only.
