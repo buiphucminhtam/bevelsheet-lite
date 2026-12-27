@@ -1,8 +1,8 @@
 (function () {
   "use strict";
 
-  const Core = window.SpriteForgeLiteCore;
-  if (!Core) throw new Error("SpriteForgeLiteCore failed to load.");
+  const Core = window.BevelSheetLiteCore;
+  if (!Core) throw new Error("BevelSheetLiteCore failed to load.");
 
   const $ = (id) => document.getElementById(id);
   const state = {
@@ -71,7 +71,7 @@
     ctx.restore();
 
     $("light-readout").textContent = `Light: x=${state.lightX.toFixed(2)}, y=${state.lightY.toFixed(2)}`;
-    $("conv-readout").textContent = conv === "opengl" ? "OpenGL (+Y Up)" : "DirectX (-Y Up)";
+    $("conv-readout").textContent = conv === "opengl" ? "OpenGL (+Y Up)" : "DirectX (-Y)";
   }
 
   function runBake() {
@@ -216,7 +216,7 @@
   });
 
   function openStore(which) {
-    const links = window.SPRITEFORGE_LINKS || {};
+    const links = window.BEVELSHEET_LINKS || {};
     const url = which === "itch" ? links.itchUrl : links.payhipUrl || links.itchUrl;
     if (url && /^https?:\/\//i.test(url)) {
       window.open(url, "_blank", "noopener,noreferrer");
@@ -227,7 +227,7 @@
 
   $("btn-full-top").addEventListener("click", () => openStore("payhip"));
   $("btn-full-payhip").addEventListener("click", () => openStore("payhip"));
-  $("btn-full-itch").hidden = !(window.SPRITEFORGE_LINKS || {}).itchUrl;
+  $("btn-full-itch").hidden = !(window.BEVELSHEET_LINKS || {}).itchUrl;
   $("btn-full-itch").addEventListener("click", () => openStore("itch"));
   $("btn-close-dialog").addEventListener("click", () => $("upgrade-dialog").close());
 

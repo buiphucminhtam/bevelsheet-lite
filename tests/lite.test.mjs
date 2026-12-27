@@ -6,6 +6,7 @@ const require = createRequire(import.meta.url);
 const lite = require("../lib/lite-core.js");
 
 test("Lite core generates a non-empty 32x32 demo knight frame", () => {
+  assert.equal(lite.VERSION, "1.0.2-lite");
   const demo = lite.generateDemoKnightFrame();
   assert.equal(demo.width, 32);
   assert.equal(demo.height, 32);
